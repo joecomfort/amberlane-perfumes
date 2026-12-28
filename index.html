@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Perfumes and decants from Amberlane Perfumes. Find a scent you will like, try 2ml or 5ml first, and take that money off the full bottle.">
+<title>Amberlane Perfumes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%230F5A52'/><path d='M40 14h20v16H40z' fill='%23fff'/><rect x='24' y='34' width='52' height='52' rx='8' fill='%23fff'/><path d='M30 56h40v18q0 6-6 6H36q-6 0-6-6z' fill='%23F2A71B'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.intro{display:grid;gap:18px;padding:28px 0 4px}
+.intro .main{margin-top:18px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:12px -18px 0;padding:3px 18px 6px}
+.chipb{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:1.5px solid var(--line);border-radius:22px;background:#fff;font-weight:600}
+.chipb[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.wrapped{flex-wrap:wrap;overflow:visible;margin:6px 0 0;padding:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 14px;margin-top:16px}
+.card{display:block;text-decoration:none;position:relative}.card h3{margin-top:10px;line-height:1.25}.card h3+p{margin-top:3px}
+s{color:var(--soft);font-weight:400;margin-left:6px}
+.flag{position:absolute;right:8px;top:8px;background:#fff;border-radius:3px;padding:2px 8px;font-size:13px;font-weight:700}
+.card.gone .flask svg,.card.gone .shot{opacity:.45}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px}.strip>*{flex:0 0 100%;scroll-snap-align:start}
+.view h1{margin-top:20px}.view .flask{aspect-ratio:4/3}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.size{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 3px;border:1.5px solid #6F8683;border-radius:8px;background:#fff;line-height:1.2;font-size:14px;color:var(--ink)}
+.size svg{color:var(--brand)}.size b{font-size:15px;font-variant-numeric:tabular-nums}.size em{font-style:normal;font-size:13px;color:var(--soft)}
+.size.none{border-style:dashed;border-color:var(--line)}.size.none svg{color:var(--line)}
+.size[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}.size[aria-pressed=true] *{color:#fff}
+.notes{display:grid;gap:10px;margin-top:10px}.notes li{border-left:3px solid var(--line);padding-left:12px}.notes b,.notes span{display:block}
+.line{display:grid;grid-template-columns:74px 1fr auto;gap:12px;padding:13px 0;align-items:start}
+.line .shot,.line .flask{border-radius:5px;aspect-ratio:5/6}.line strong{display:block;line-height:1.3}
+.step{display:inline-grid;grid-template-columns:44px 30px 44px;align-items:center;text-align:center;border:1.5px solid var(--line);border-radius:6px;margin-top:6px}.step button{border:0;background:none;min-height:42px;font-size:20px}
+.match{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:16px 0;align-items:start}.match h3 a{text-decoration:none}.match .other{min-height:46px;margin-top:9px}
+.stages{margin-top:14px}.stages li{position:relative;padding:0 0 18px 32px}
+.stages li::before{content:"";position:absolute;left:4px;top:5px;width:12px;height:12px;border-radius:50%;border:2px solid var(--soft);background:#fff;z-index:1}
+.stages li::after{content:"";position:absolute;left:11px;top:14px;bottom:-6px;width:2px;background:var(--line)}.stages li:last-child::after{display:none}
+.stages .did::before{background:var(--good);border-color:var(--good)}.stages .now::before{background:var(--brand);border-color:var(--brand);box-shadow:0 0 0 4px #CFE4E1}.stages .now{font-weight:700}.stages span{display:block;font-weight:400}
+details{border-bottom:1px solid var(--line)}summary{min-height:50px;display:flex;align-items:center;font-weight:600;cursor:pointer}details p{padding-bottom:14px}
+.file{position:relative}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.file:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+fieldset{border:0;margin:22px 0 0;padding:0;min-width:0}legend{font-weight:600;padding:0}
+.code{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}.code .other{width:auto;margin:0;min-height:50px}
+@media (min-width:720px){.grid{grid-template-columns:repeat(4,1fr)}.intro{grid-template-columns:1.3fr 1fr;align-items:center}.view{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}.view h1{margin-top:0}.view .flask{aspect-ratio:5/6}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="home" href="#/" id="name">Amberlane Perfumes</a><nav aria-label="Shop"><a class="link" href="#/find">My order</a><a class="link" href="#/bag" id="bag">Bag</a></nav></div></header>
+<main id="view"><div class="wrap page"><p>Opening the shop…</p></div></main>
+<div id="note" role="status" hidden></div>
+<script src="app.js"></script>
+<script>
+let shop = null, timer, seq = 0, who = 'All', family = 'All', word = '', checkoutKey = '';
+const keep = { get: k => { try { return JSON.parse(localStorage.getItem('amberlane_' + k)); } catch (e) { return null; } }, set: (k, v) => { try { v === null ? localStorage.removeItem('amberlane_' + k) : localStorage.setItem('amberlane_' + k, JSON.stringify(v)); } catch (e) { /* private browsing */ } } };
+let bag = keep.get('bag') || [], orders = keep.get('orders') || {}, taste = keep.get('taste') || {}, code = keep.get('code') || ''; // orders: {id: phone}
+const show = (...kids) => { clearInterval(timer); $('view').replaceChildren(...kids.flat(9).filter(Boolean)); scrollTo(0, 0); $('view').querySelector('h1')?.focus({ preventScroll: true }); };
+const page = (...kids) => show(el('div', { className: 'wrap narrow page' }, ...kids));
+const chat = (text, label = 'Message us on WhatsApp') => shop?.whatsapp ? link(label, wa(shop.whatsapp, text), 'other') : null;
+const scentOf = id => shop.scents.find(s => s.id === id), sizeOf = (s, size) => s?.sizes.find(z => z.size === size), inStock = s => s.sizes.some(z => z.left > 0);
+const drawBag = () => { const n = bag.reduce((t, l) => t + l.qty, 0); $('bag').textContent = n ? 'Bag (' + n + ')' : 'Bag'; };
+const saveBag = () => { keep.set('bag', bag); drawBag(); };
+const loadShop = async () => { shop = await ask('shop', []); $('name').textContent = shop.name; };
+const setCode = c => { code = c; keep.set('code', c || null); };
+const toggles = (options, value, pick, extra = '') => { const box = el('div', { className: 'chips ' + extra }), draw = v => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); box.append(...options.map(o => { const [v, t] = Array.isArray(o) ? o : [o, o], b = el('button', { type: 'button', className: 'chipb', onclick: () => { draw(v); pick(v); } }, JUICE[v] && dot(v), t); b.dataset.v = v; return b; })); draw(value); return box; };
+/** Puts one more in the bag, up to what is left. */
+function addToBag(id, size) {
+  const z = sizeOf(scentOf(id), size), had = bag.find(l => l.id === id && l.size === size);
+  if (!z || z.left < 1) return note('That size has just sold out.');
+  if (had) { if (had.qty >= z.left) return note('You have all ' + z.left + ' in your bag.'); had.qty++; } else bag.push({ id, size, qty: 1 });
+  saveBag(); location.hash = '#/bag';
+}
+
+// ---- home
+function home() {
+  const grid = el('ul', { className: 'grid' }), none = el('div'), box = el('input', { type: 'search', value: word, placeholder: 'Name, brand or note', enterKeyHint: 'search' }), sample = shop.scents.find(inStock);
+  const draw = () => {
+    const q = word.trim().toLowerCase(), list = shop.scents.filter(s => (who === 'All' || s.who === who || s.who === 'Anyone') && (family === 'All' || s.family === family || s.second === family) && (!q || (s.name + ' ' + s.brand + ' ' + s.notes.join(' ')).toLowerCase().includes(q))).sort((a, b) => inStock(b) - inStock(a) || b.isNew - a.isNew);
+    grid.replaceChildren(...list.map(s => el('li', {}, card(s))));
+    none.replaceChildren(...(list.length ? [] : [tell('', 'We do not have that one here', 'Tell us its name and we will message you if we get it.'), link('Ask for a perfume', '#/ask', 'other')]));
+  };
+  box.oninput = () => { word = box.value; draw(); };
+  show(el('div', { className: 'wrap page', style: 'padding-top:0' },
+    el('div', { className: 'intro' }, el('div', {}, h('h1', 'Try it on your skin before you buy the bottle'), p('Order 2ml or 5ml first. If you love it, that money comes off the full bottle for ' + plural(shop.tryFirst.days, 'day') + '.', 'lead'), link('Help me choose a scent', '#/finder'))),
+    field('Search', box), toggles(['All', 'Women', 'Men'], who, v => { who = v; draw(); }), toggles(['All', ...FAMILIES.filter(f => shop.scents.some(s => s.family === f || s.second === f))], family, v => { family = v; draw(); }), grid, none,
+    el('section', { className: 'narrow' }, h('h2', 'Looking for something else?'), p('Ask for any perfume. When enough people want it, we bring it in.', 'lead'), link('Ask for a perfume', '#/ask', 'other')),
+    shop.questions.length ? el('section', { className: 'narrow' }, h('h2', 'Questions people ask'), el('div', { className: 'rows' }, shop.questions.map(q => el('details', {}, el('summary', { textContent: q.q }), p(q.a))))) : null,
+    el('section', { className: 'narrow' }, shop.address && [h('h2', 'Visit the shop'), p(shop.address, 'lead')], chat('Hello, I have a question.'))));
+  draw();
+}
+const fromPrice = s => { const small = s.sizes.filter(z => z.size !== FULL && z.left > 0).sort((a, b) => a.price - b.price)[0]; return small ? 'Try it from ' + naira(small.price) : ''; };
+function card(s) {
+  const full = sizeOf(s, FULL), here = inStock(s);
+  return el('a', { className: 'card' + (here ? '' : ' gone'), href: '#/scent/' + s.id }, picture(s, true), !here ? el('span', { className: 'flag', textContent: 'Sold out' }) : full?.was ? el('span', { className: 'flag', textContent: 'Sale' }) : s.isNew && el('span', { className: 'flag', textContent: 'New' }),
+    h('h3', s.name), full && el('p', {}, naira(full.price), full.was > 0 && el('s', { textContent: naira(full.was) })), p(!here ? 'Join the waiting list' : fromPrice(s) || (full?.left ? 'Full bottle only' : ''), 'small'));
+}
+
+// ---- one scent
+function creditWorth(s, z) { const full = sizeOf(s, FULL), t = shop.tryFirst; return (z.size === '2ml' || z.size === '5ml') && full && full.price >= t.smallest ? Math.min(z.price, t.most) : 0; }
+function scentPage(id) {
+  const s = scentOf(id);
+  if (!s) return page(h('h1', 'That scent is not on sale'), link('See everything', '#/'));
+  const act = el('div'), sizes = el('div', { className: 'sizes', attrs: { role: 'group', 'aria-label': 'Size' } }), full = sizeOf(s, FULL);
+  const pick = z => { sizes.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === z.size)); const c = creditWorth(s, z);
+    act.replaceChildren(...(z.left > 0 ? [button('Add ' + sizeName(z.size, z.size === FULL ? s.ml : 0).toLowerCase() + ' to bag, ' + naira(z.price), () => addToBag(s.id, z.size)), c > 0 && tell('credit', 'Try First', naira(c) + ' comes off a full bottle of this scent for ' + plural(shop.tryFirst.days, 'day') + ' after you get your sample.')].filter(Boolean) : [waitForm(s, z.size)])); };
+  sizes.append(...s.sizes.map(z => { const b = el('button', { type: 'button', className: 'size' + (z.left > 0 ? '' : ' none'), onclick: () => pick(z), attrs: { 'aria-pressed': 'false' } }, vessel(z.size), z.size === FULL ? s.ml + 'ml' : z.size, el('b', { textContent: naira(z.price) }), el('em', { textContent: z.left < 1 ? 'Sold out' : z.left < 4 ? z.left + ' left' : z.size === FULL ? 'Full bottle' : 'Decant' })); b.dataset.size = z.size; return b; }));
+  const like = findScents(shop.scents, { size: FULL, love: s, like: s.family, who: s.who }, 3).filter(x => x.score > 3), pics = s.photos.length ? s.photos.map((u, n) => el('img', { className: 'shot', src: u, alt: s.name + ', photo ' + (n + 1), loading: 'lazy', onerror() { this.replaceWith(flask(s)); } })) : [flask(s)];
+  show(el('div', { className: 'wrap page' }, link('All scents', '#/', 'plain'), el('div', { className: 'view' }, el('div', {}, el('div', { className: 'strip' }, pics), !s.photos.length && p('Drawing only. Ask us for photos.', 'small'), s.video && link('Watch the video', s.video, 'other')),
+    el('div', {}, h('h1', s.name), p([s.type, s.ml + 'ml', s.who === 'Anyone' ? 'for men and women' : 'for ' + s.who.toLowerCase()].filter(Boolean).join(', '), 'lead'), full?.was > 0 && el('p', {}, el('strong', { textContent: 'On sale: ' + naira(full.price) }), el('s', { textContent: naira(full.was) })), sizes, act,
+      el('section', {}, h('h2', 'What it smells like'), s.about && p(s.about, 'lead'), el('ul', { className: 'notes' }, s.notes.map(n => el('li', {}, el('b', { textContent: n }), shop.notes[n] && el('span', { className: 'small', textContent: shop.notes[n] })))), sum(['Family', s.family + (s.second ? ', with ' + s.second.toLowerCase() : '')], ['Strength', s.strength], s.good.length && ['Good for', s.good.join(', ')])),
+      el('section', {}, h('h2', 'Is it original?'), p('With every full bottle we send you the batch code on its box, on your order page. Check that it matches when it arrives. Decants are poured from the same bottles we sell.', 'lead'), s.box && link('See our box and batch code', s.box, 'other'), s.nafdac && p('NAFDAC number: ' + s.nafdac, 'small')),
+      chat('Hello, I have a question about ' + s.name + '.'))), like.length ? el('section', {}, h('h2', 'You may also like'), el('ul', { className: 'grid' }, like.map(x => el('li', {}, card(x.scent))))) : null));
+  const best = s.sizes.find(z => z.size === FULL && z.left > 0) || s.sizes.find(z => z.left > 0) || s.sizes[0];
+  pick(best);
+}
+function personFields() { return { name: el('input', { autocomplete: 'name', maxLength: 40, value: keep.get('me')?.name || '' }), phone: el('input', { type: 'tel', autocomplete: 'tel', value: keep.get('me')?.phone || '' }) }; }
+function waitForm(s, size) {
+  const { name, phone } = personFields(), error = errorLine(), go = el('button', { className: 'main', textContent: 'Tell me when it is back' });
+  return el('form', { noValidate: true, onsubmit: async e => { e.preventDefault(); const r = await working(go, error, 'Saving…', () => ask('joinWaiting', [{ id: s.id, size, name: name.value, phone: phone.value }])); if (r?.item) { keep.set('me', { ...keep.get('me'), name: name.value, phone: phone.value }); e.target.replaceWith(tell('good', 'You are on the list', 'We will message you on WhatsApp when ' + r.item + ' is back.')); } else if (r?.refresh) { await loadShop().catch(() => {}); scentPage(s.id); } } }, el('h3', { textContent: (size === FULL ? 'The full bottle' : size) + ' is sold out', style: 'margin-top:20px' }), field('Your name', name), field('WhatsApp number', phone), error, go);
+}
+function askPage() {
+  const { name, phone } = personFields(), scent = el('input', { maxLength: 60, value: word }), error = errorLine(), go = el('button', { className: 'main', textContent: 'Ask for it' });
+  page(h('h1', 'Ask for a perfume'), p('We will message you on WhatsApp if we bring it in.', 'lead'), el('form', { noValidate: true, onsubmit: async e => { e.preventDefault(); const r = await working(go, error, 'Saving…', () => ask('joinWaiting', [{ scent: scent.value, name: name.value, phone: phone.value }])); if (r?.item) { keep.set('me', { ...keep.get('me'), name: name.value, phone: phone.value }); word = ''; page(h('h1', 'We have noted it'), p('You asked for ' + r.item + '. We will message you if we get it.', 'lead'), link('Back to the shop', '#/')); } } }, field('Perfume name', scent), field('Your name', name), field('WhatsApp number', phone), error, go));
+}
+
+// ---- Scent Finder
+function finderPage() {
+  const t = { who: 'Women', where: 'Any', like: 'Any', love: '', hate: '', size: '5ml', most: 0, ...taste }, set = k => v => { t[k] = v; }, group = (title, node, hint) => el('fieldset', {}, el('legend', { textContent: title }), hint && p(hint, 'small'), node);
+  const love = choose([['', 'None, or not on this list'], ...[...shop.scents].sort((a, b) => a.name.localeCompare(b.name)).map(s => [s.id, s.name])], scentOf(t.love) ? t.love : ''), notes = [...new Set(shop.scents.flatMap(s => s.notes))].sort(), hate = choose([['', 'Nothing'], ...notes], notes.includes(t.hate) ? t.hate : ''), most = el('input', { type: 'number', inputMode: 'numeric', min: 0, value: t.most || '', placeholder: 'No limit' });
+  page(h('h1', 'Find a scent you will like'), p('Answer what you can. We only suggest what is here now.', 'lead'), el('form', { noValidate: true, onsubmit: e => { e.preventDefault(); taste = { ...t, love: love.value, hate: hate.value, most: Number(most.value || 0) }; keep.set('taste', taste); location.hash = '#/matches'; } },
+    group('Who is it for?', toggles(['Women', 'Men', 'Anyone'], t.who, set('who'), 'wrapped')), group('Where will you wear it?', toggles([['Any', 'Anywhere'], ...OCCASIONS], t.where, set('where'), 'wrapped')), group('What do you like?', toggles([['Any', 'Not sure'], ...FAMILIES], t.like, set('like'), 'wrapped')),
+    field('A perfume you already love', love), field('A smell you cannot stand', hate), group('How do you want to buy it?', toggles([['2ml', '2ml to try'], ['5ml', '5ml to try'], '10ml', FULL], t.size, set('size'), 'wrapped'), 'Try a small one first if you have never smelled it'), field('Most you want to spend (NGN)', most), el('button', { className: 'main', textContent: 'Show my matches' })));
+}
+function matchPage() {
+  if (!taste.size) return finderPage();
+  const want = { ...taste, love: scentOf(taste.love) }, list = findScents(shop.scents, want, 5), only = { ...want, most: 0 }, wider = !list.length && taste.most > 0 && findScents(shop.scents, only, 1)[0];
+  page(h('h1', list.length ? 'Your best ' + (list.length === 1 ? 'match' : plural(list.length, 'match', 'matches')) : 'Nothing here fits all of that'), list.length ? p('Best one first.', 'lead') : p(wider ? 'The closest one costs ' + naira(wider.price) + '. Try a higher amount or a smaller size.' : 'Try another size, or remove the smell you cannot stand.', 'lead'),
+    el('ul', { className: 'rows' }, list.map(({ scent: s, price }) => { const z = sizeOf(s, want.size), c = creditWorth(s, z); return el('li', { className: 'match' }, el('a', { href: '#/scent/' + s.id, tabIndex: -1, attrs: { 'aria-hidden': 'true' } }, picture(s, true)), el('div', {}, el('h3', {}, el('a', { href: '#/scent/' + s.id, textContent: s.name })), p(whyFits(s, want)), p(s.notes.join(', ') + '. Strength: ' + s.strength.toLowerCase() + '.', 'small'), c > 0 && p(naira(c) + ' off the full bottle if you love it.', 'small'), button('Add ' + sizeName(want.size).toLowerCase() + ', ' + naira(price), () => addToBag(s.id, want.size), 'other'))); })),
+    link('Change my answers', '#/finder', list.length ? 'other' : 'main'), chat('Hello, I used your Scent Finder' + (list[0] ? ' and it suggested ' + list.slice(0, 3).map(x => x.scent.name).join(', ') : '') + '. Can you help me choose?', 'Ask us to help you choose'));
+}
+
+// ---- bag and checkout
+const bagLines = () => bag.map(l => ({ l, s: scentOf(l.id), z: sizeOf(scentOf(l.id), l.size) }));
+function cleanBag() { const was = JSON.stringify(bag); bag = bag.filter(l => { const z = sizeOf(scentOf(l.id), l.size); l.qty = Math.min(l.qty, z ? z.left : 0); return l.qty > 0; }); if (JSON.stringify(bag) !== was) { saveBag(); return true; } return false; }
+const subOf = list => list.reduce((t, x) => t + x.l.qty * x.z.price, 0);
+function bagPage() {
+  const changed = cleanBag(), list = bagLines();
+  if (!list.length) return page(h('h1', 'Your bag is empty'), changed && tell('warn', '', 'What you chose has sold out.'), link('Help me choose a scent', '#/finder'), link('See all scents', '#/', 'other'));
+  page(h('h1', 'Your bag'), changed && tell('warn', 'Your bag has changed', 'Something sold out, or there are fewer left.'), el('ul', { className: 'rows' }, list.map(({ l, s, z }) => { const set = d => { l.qty += d; if (l.qty < 1) bag = bag.filter(x => x !== l); saveBag(); const y = scrollY; bagPage(); scrollTo(0, y); }; return el('li', { className: 'line' }, el('a', { href: '#/scent/' + s.id, attrs: { 'aria-label': s.name } }, picture(s, true)), el('div', {}, el('strong', { textContent: s.name }), p(sizeName(l.size, s.ml), 'small'), el('div', { className: 'step' }, el('button', { type: 'button', textContent: '−', onclick: () => set(-1), attrs: { 'aria-label': 'One less' } }), el('b', { textContent: l.qty }), el('button', { type: 'button', textContent: '+', disabled: l.qty >= z.left, onclick: () => set(1), attrs: { 'aria-label': 'One more' } }))), el('b', { textContent: naira(l.qty * z.price) })); })),
+    sum(['Items', naira(subOf(list)), 'all']), code && list.some(x => x.l.size === FULL) && p('Your Try First credit comes off on the next page.', 'small'), link('Order these', '#/checkout'), link('Keep looking', '#/', 'other'));
+}
+function checkout() {
+  cleanBag(); const list = bagLines();
+  if (!list.length) return bagPage();
+  checkoutKey = checkoutKey || [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join('');
+  const me = keep.get('me') || {}, sub = subOf(list), { name, phone } = personFields(), area = choose([['', 'Choose your area'], ...shop.areas.map(a => [a.name, a.name + ', ' + (a.fee ? naira(a.fee) : 'free')])], shop.areas.some(a => a.name === me.area) ? me.area : ''), address = el('textarea', { autocomplete: 'street-address', maxLength: 160, value: me.address || '' }), found = choose([['Website', 'Choose one (optional)'], 'Instagram', 'TikTok', 'WhatsApp Status', ['Referral', 'A friend told me'], 'Other']);
+  const gift = el('textarea', { maxLength: 160 }), giftRow = field('Your message', gift, 'We write it on a card'), isGift = tick('This is a gift'), news = tick('Remind me on WhatsApp when it is about to finish, and about my sample money');
+  const error = errorLine(), codeError = errorLine(), codeBox = el('input', { value: code, autocapitalize: 'characters', placeholder: 'TRY-' }), go = el('button', { className: 'main', textContent: 'Place order' }), money = el('div'), addressRow = field('Delivery address', address, 'Street, bus stop and landmark'), sent = () => list.map(({ l, z }) => ({ id: l.id, size: l.size, qty: l.qty, price: z.price }));
+  let credit = null;
+  const fee = () => shop.areas.find(a => a.name === area.value)?.fee ?? null, total = () => sub - (credit?.worth || 0) + (fee() || 0);
+  const draw = () => { const a = shop.areas.find(x => x.name === area.value); addressRow.hidden = /pickup/i.test(area.value); giftRow.hidden = !isGift.box.checked; money.replaceChildren(sum(['Items', naira(sub)], credit && ['Try First credit', naira(-credit.worth)], ['Delivery', fee() === null ? 'Choose your area' : fee() ? naira(fee()) + (a.time ? ', ' + a.time : '') : 'Free'], ['Total', naira(total()), 'all'])); };
+  const use = button('Use it', async () => { const r = await working(use, codeError, 'Checking…', () => ask('checkCredit', [{ phone: phone.value, code: codeBox.value, lines: sent() }])); credit = r?.worth ? r : null; if (credit) { setCode(r.code); note(naira(r.worth) + ' taken off.'); } draw(); }, 'other');
+  codeBox.oninput = phone.oninput = () => { if (credit) { credit = null; draw(); } }; area.onchange = isGift.box.onchange = draw; draw();
+  if (code && phone.value && list.some(x => x.l.size === FULL)) setTimeout(() => use.click()); // The credit they tapped on their order page
+  const codePart = el('details', { open: !!code }, el('summary', { textContent: 'I have a Try First credit' }), p('Use it on a full bottle of the scent you tried, with the phone number you bought the sample with.', 'small'), el('div', { className: 'code' }, field('Credit code', codeBox), use), codeError);
+  page(link('Back to bag', '#/bag', 'plain'), h('h1', 'Your order'), el('ul', { className: 'rows' }, list.map(({ l, s }) => el('li', { style: 'padding:9px 0' }, l.qty + ' x ' + s.name + ', ' + sizeName(l.size, s.ml).toLowerCase()))),
+    el('form', { noValidate: true, onsubmit: async e => {
+      e.preventDefault(); if (fee() === null) { error.textContent = 'Choose your delivery area.'; return; }
+      if (codeBox.value.trim() && !credit && codePart.open) { error.textContent = 'Tap "Use it" to take off your credit, or clear the code.'; return; }
+      const r = await working(go, error, 'Placing your order…', () => ask('placeOrder', [{ key: checkoutKey, lines: sent(), name: name.value, phone: phone.value, area: area.value, address: /pickup/i.test(area.value) ? '' : address.value, gift: isGift.box.checked ? gift.value : '', code: credit?.code || '', found: found.value, total: total(), news: news.box.checked }]));
+      if (!r) return; if (r.refresh) { await loadShop().catch(() => {}); checkoutKey = ''; location.hash = '#/bag'; note(r.message); return; }
+      if (!r.id) return;
+      keep.set('me', { name: name.value, phone: phone.value, area: area.value, address: address.value }); orders[r.id] = phone.value; keep.set('orders', orders); bag = []; saveBag(); if (credit) setCode(''); checkoutKey = ''; loadShop().catch(() => {}); fresh = r; location.hash = '#/order/' + r.id;
+    } }, field('Your name', name), field('WhatsApp number', phone, 'We send your order updates here'), field('Delivery area', area), addressRow, isGift.row, giftRow, list.some(x => x.l.size === FULL) && codePart, field('How did you find us?', found), news.row, money, error, go, p('No payment on this page. Next you see our bank details and make a transfer. We keep your items for ' + (shop.holdMinutes % 60 ? plural(shop.holdMinutes, 'minute') : plural(shop.holdMinutes / 60, 'hour')) + '.', 'small')));
+}
+
+// ---- the order page
+let fresh = null;
+function findPage(id = '') {
+  const num = el('input', { value: id, autocapitalize: 'characters', placeholder: 'AM-' }), { phone } = personFields(), error = errorLine(), go = el('button', { className: 'main', textContent: 'Open my order' }), mine = Object.keys(orders).reverse().slice(0, 5);
+  page(h('h1', 'My order'), !id && mine.length ? el('section', { style: 'margin-top:14px' }, h('h2', 'Orders from this phone'), el('ul', { className: 'rows' }, mine.map(x => el('li', {}, link(x, '#/order/' + x, 'plain'))))) : null,
+    el('form', { noValidate: true, onsubmit: async e => { e.preventDefault(); const r = await working(go, error, 'Looking…', () => ask('getOrder', [num.value, phone.value])); if (r?.id) { orders[r.id] = phone.value; keep.set('orders', orders); fresh = r; if (location.hash === '#/order/' + r.id) orderPage(r.id); else location.hash = '#/order/' + r.id; } } }, field('Order number', num, 'It is on your receipt too, if you bought in the shop'), field('Phone number you ordered with', phone), error, go), chat('Hello, I need help with my order.'));
+}
+async function orderPage(id) {
+  const mine = ++seq, phone = orders[id]; let v = fresh?.id === id ? fresh : null; fresh = null;
+  if (!phone) return findPage(id);
+  if (!v) { page(p('Opening your order…')); try { v = await ask('getOrder', [id, phone]); } catch (e) { if (mine === seq) page(h('h1', 'We could not open this order'), tell('bad', '', e.message), button('Try again', () => orderPage(id)), button('Use another phone number', () => { delete orders[id]; keep.set('orders', orders); findPage(id); }, 'other')); return; } }
+  if (mine === seq) drawOrder(v, phone);
+}
+function drawOrder(v, phone) {
+  clearInterval(timer);
+  const error = errorLine(), first = v.pay === 'Pending', closed = ['Expired', 'Refunded'].includes(v.pay) && !v.claimed, got = ['Delivered', 'Collected'].includes(v.delivery);
+  const claim = async btn => { const r = await working(btn, error, 'Sending…', () => ask('claimPaid', [v.id, phone])); if (r?.id) { drawOrder(r, phone); note('Thank you. We are checking our bank.'); } };
+  const file = () => { const inp = el('input', { type: 'file', accept: 'image/*' }), t = el('span', { textContent: v.claimed ? 'Send your receipt' : 'Send a receipt instead' }); inp.onchange = async () => { if (!inp.files[0]) return; error.textContent = ''; t.textContent = 'Sending…'; try { const r = await ask('claimPaid', [v.id, phone, await shrink(inp.files[0])]); drawOrder(r, phone); note('Receipt sent.'); } catch (x) { error.textContent = x.message; t.textContent = 'Try again'; } }; return el('label', { className: 'other file' }, t, inp); };
+  const left = el('p', { className: 'lead' }), tickTime = () => { const m = Math.ceil((v.until - Date.now()) / 60000); left.textContent = m > 0 ? 'We keep your items until ' + clock(v.until) + (m < 600 ? ', ' + (m > 90 ? Math.round(m / 60) + ' hours' : plural(m, 'minute')) + ' from now.' : '.') : 'The time has ended. If you have paid, tell us below.'; };
+  const payBox = v.due > 0 && !closed && el('section', {}, h('h2', v.claimed ? 'We are checking our bank' : 'Pay by bank transfer'), v.claimed ? p('You told us you have paid ' + naira(v.due) + '. We will confirm on WhatsApp once we see it.', 'lead') : [first && left, bankBox(v.bank, v.due), p('Put ' + v.id + ' as the transfer note if your bank app has one.', 'small'), button('I have paid ' + naira(v.due), e => claim(e.currentTarget))], file(), error);
+  const steps = [['Order placed', shortDay(v.day), true], ['Payment seen', '', v.pay === 'Paid'], [v.pickup ? 'Packed and ready for you' : 'Packed', '', ['Packed', 'With Rider', 'Delivered', 'Collected'].includes(v.delivery)], !v.pickup && ['With the rider', v.rider ? v.rider.name : '', ['With Rider', 'Delivered', 'Collected'].includes(v.delivery)], [v.pickup ? 'Picked up' : 'Delivered', '', got]].filter(Boolean), now = steps.findIndex(x => !x[2]);
+  const credits = v.credits.filter(c => !c.used && !c.over);
+  page(p(v.id, 'small'), h('h1', closed ? (v.pay === 'Refunded' ? 'This order was cancelled' : 'This order has ended') : got ? 'Enjoy it, ' + v.name : v.claimed ? 'Thank you, ' + v.name : first ? 'Almost yours, ' + v.name : 'Your order is confirmed'),
+    closed && v.pay === 'Expired' && [tell('warn', 'We did not see a payment in time', 'The items went back on sale. If you already paid, tell us and we will check.'), button('I already paid', e => claim(e.currentTarget)), error, link('Order again', '#/', 'other')], payBox,
+    credits.map(c => { const s = scentOf(c.id), z = sizeOf(s, FULL); return el('section', {}, tell('credit', naira(c.worth) + ' off a full bottle of ' + c.name, 'Use it by ' + longDay(c.ends) + '. Your code is ' + c.code + '.'), z?.left > 0 ? button('Buy the full bottle for ' + naira(z.price - Math.min(c.worth, z.price)), () => { setCode(c.code); addToBag(c.id, FULL); }) : p('The full bottle is sold out now. Message us and we will tell you when it is back.', 'small')); }),
+    !closed && !v.walkIn && el('section', {}, h('h2', 'Where it is'), el('ol', { className: 'stages' }, steps.map((x, n) => el('li', { className: x[2] ? 'did' : n === now ? 'now' : '' }, x[0], x[1] && el('span', { className: 'small', textContent: x[1] })))), v.rider?.phone && link('Call the rider', 'tel:+' + v.rider.phone, 'other')),
+    el('section', {}, h('h2', 'What you ordered'), el('ul', { className: 'rows' }, v.items.map(i => el('li', { className: 'line' }, picture(scentOf(i.id) || { ...i, brand: '', group: 'Designer', family: '' }, true), el('div', {}, el('strong', { textContent: i.name }), p(sizeName(i.size) + (i.qty > 1 ? ', ' + i.qty + ' pieces' : ''), 'small'), i.batch && p('Batch code: ' + i.batch, 'small')), el('b', { textContent: naira(i.qty * i.price) })))),
+      sum(['Items', naira(v.sub)], v.discount > 0 && ['Discount', naira(-v.discount)], v.credit > 0 && ['Try First credit', naira(-v.credit)], !v.walkIn && [v.pickup ? 'Pickup' : 'Delivery to ' + v.area, v.fee ? naira(v.fee) : 'Free'], ['Total', naira(v.total), 'all'])),
+    chat('Hello, this is about my order ' + v.id + '.'));
+  if (first && !v.claimed) { tickTime(); timer = setInterval(tickTime, 20000); }
+}
+
+// ---- which page
+async function route() {
+  seq++; const [, name = '', id = ''] = location.hash.replace('#', '').split('/');
+  if (!shop) { try { await loadShop(); } catch (e) { return page(h('h1', 'The shop did not open'), tell('bad', '', e.message), button('Try again', route)); } }
+  drawBag();
+  ({ scent: () => scentPage(id), finder: finderPage, matches: matchPage, ask: askPage, bag: bagPage, checkout, order: () => orderPage(decodeURIComponent(id)), find: () => findPage() }[name] || home)();
+}
+addEventListener('hashchange', route); route();
+</script>
+</body>
+</html>

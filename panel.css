@@ -1,0 +1,36 @@
+/* The counter and the Shop Manager */
+body{padding-bottom:84px}
+.page{padding-top:18px;max-width:760px}
+h1{font-size:28px}h2{font-size:20px}
+.top{background:var(--brand);border:0;color:#fff}.top b{color:#fff}.top :focus-visible{outline-color:var(--amber)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bar div{display:flex;max-width:760px;margin:auto}
+.bar button{flex:1;min-height:58px;border:0;background:none;color:var(--soft);font-size:14px;padding:0 2px;white-space:nowrap;border-top:3px solid transparent}
+.bar button[aria-current=page]{color:var(--ink);font-weight:700;border-top-color:var(--brand)}
+.bar i{font-style:normal;background:var(--brand);color:#fff;border-radius:10px;padding:1px 6px;font-size:12px;margin-left:3px}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;width:100%;min-height:60px;padding:11px 0;border:0;background:none;text-align:left}
+.item.pic{grid-template-columns:52px 1fr auto}.item .shot,.item .flask{border-radius:4px}
+.item strong,.item span{display:block;overflow-wrap:anywhere}.item span{font-size:14px;color:var(--soft)}
+.item>b{font-variant-numeric:tabular-nums;text-align:right}
+.chip{font-size:13px!important;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--mist);color:var(--ink)!important;white-space:nowrap;display:inline-block!important}
+.chip.warn{background:#FCEBD3;color:var(--warn)!important}.chip.good{background:#DDF1E5;color:var(--good)!important}.chip.bad{background:#FBE3E3;color:var(--bad)!important}
+dialog{border:0;padding:0;width:min(100%,560px);max-width:none;max-height:92dvh;margin:auto auto 0;border-radius:14px 14px 0 0;color:var(--ink)}
+dialog::backdrop{background:rgb(16 48 45/.55)}
+.dlg{padding:18px 18px 34px}.dlg header{display:flex;justify-content:space-between;align-items:center;gap:14px}.dlg header button{flex:none;margin-top:0}
+.dlg section{margin-top:26px}
+@media (min-width:700px){dialog{margin:auto;border-radius:14px}}
+.big{font-size:36px;font-weight:700;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.none{padding:14px 0;color:var(--soft)}
+.sub{display:flex;gap:8px;overflow-x:auto;margin:12px -18px 0;padding:3px 18px 6px}.sub button{flex:none;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:22px;background:#fff;font-weight:600}.sub button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.scroll{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--soft);font-weight:600}
+td .field{min-width:58px;min-height:44px;padding:4px 6px;margin:0;text-align:center}
+.pics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.pics div{position:relative}.pics button{position:absolute;right:3px;top:3px;min-width:34px;min-height:34px;border:0;border-radius:50%;background:#fff;font-size:18px;line-height:1}
+.file{position:relative}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.file:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.picks{display:flex;flex-wrap:wrap;gap:0 16px}.picks .tick{margin-top:10px}
+#note{bottom:96px}
+.item.pic .flask,.item.pic .shot{aspect-ratio:5/6}
+.level{display:block;height:8px;border-radius:4px;background:var(--mist);overflow:hidden;margin-top:6px}.level i{display:block;height:100%;background:var(--brand)}.level.low i{background:var(--bad)}
+.picksize{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px;margin-top:12px}.picksize button{min-height:64px;padding:6px;border:1.5px solid #6F8683;border-radius:8px;background:#fff;line-height:1.25}.picksize b,.picksize span{display:block}.picksize span{font-size:13px;color:var(--soft)}.picksize button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}.picksize button[aria-pressed=true] span{color:#fff}
+.step{display:inline-grid;grid-template-columns:44px 30px 44px;align-items:center;text-align:center;border:1.5px solid var(--line);border-radius:6px;margin-top:6px}.step button{border:0;background:none;min-height:42px;font-size:20px}
+.item b+.chip,.item strong+.chip{margin-left:6px}

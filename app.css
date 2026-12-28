@@ -1,0 +1,62 @@
+/* Amberlane Perfumes. The juice in every bottle takes the colour of its scent family. Amber means your Try First money, nothing else. */
+:root{--ink:#10302D;--brand:#0F5A52;--soft:#4F6663;--mist:#EDF3F2;--glass:#E3ECEA;--line:#CBD8D6;--amber:#F2A71B;--ambersoft:#FFF0CF;--good:#17663F;--warn:#7A4B00;--bad:#A3212B;--head:"Jost","Century Gothic",Futura,system-ui,sans-serif}
+*,::before,::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.14;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,7.4vw,42px)}h2{font-size:22px}h3{font-size:17px}
+h1:focus,h2:focus{outline:none}
+p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.narrow{max-width:640px}
+.page{padding-top:22px;padding-bottom:70px}
+.small{font-size:14px;color:var(--soft)}
+.top{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px}
+.top b,.top .home{font:600 18px/1.1 var(--head);white-space:nowrap;text-decoration:none;color:var(--brand)}
+.top button,.top a.link{border:0;background:none;min-height:44px;display:inline-flex;align-items:center;padding:0 2px;text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}
+.top nav{display:flex;gap:14px}
+@media (max-width:360px){.top .home,.top b{font-size:14px;white-space:normal;min-width:0}.top nav{gap:11px}.top .wrap{gap:10px}}
+section{margin-top:32px}.page>section:first-child{margin-top:0}
+.other+.small,.main+.small,.tick+.small{margin-top:9px}
+.lead{margin-top:8px;font-size:17px;max-width:56ch}
+.main,.other{display:flex;justify-content:center;align-items:center;width:100%;min-height:52px;margin-top:12px;padding:11px 18px;border-radius:8px;font-weight:700;text-align:center;text-decoration:none;border:2px solid var(--brand)}
+.main{background:var(--brand);color:#fff}.other{background:#fff;color:var(--brand)}
+.risk{border-color:var(--bad);color:var(--bad)}.risk.sure{background:var(--bad);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.plain{border:0;background:none;padding:0 2px;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+label{display:block;font-weight:600;margin-top:16px;min-width:0}
+label .small{display:block;font-weight:400}
+.field{display:block;width:100%;min-width:0;min-height:50px;margin-top:5px;padding:10px 13px;border:1.5px solid #6F8683;border-radius:8px;background:#fff;font-size:16px;font-weight:400}
+textarea.field{min-height:84px}
+.tick{display:flex;gap:11px;align-items:flex-start;font-weight:400}
+.tick input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--brand)}
+.err{color:var(--bad);font-weight:600;margin-top:12px}.err:empty{display:none}
+.tell{border-radius:8px;padding:13px 16px;margin-top:16px;background:var(--mist)}
+.tell.credit{background:var(--ambersoft)}.tell.warn{background:#FCEBD3;color:var(--warn)}.tell.good{background:#DDF1E5;color:var(--good)}.tell.bad{background:#FBE3E3;color:var(--bad)}
+.tell strong{display:block}
+.sum{border-top:2px solid var(--ink);margin-top:16px;padding-top:8px}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:5px 0}
+.sum dd{text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;font-weight:600}
+.sum .all{border-top:1px solid var(--line);margin-top:5px;padding-top:9px;font-size:18px}
+.rows{border-top:2px solid var(--ink);margin-top:10px}
+.rows>li{border-bottom:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+
+summary{list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;font-size:22px;font-weight:400}details[open]>summary::after{content:"−"}
+
+/* bottles are drawn until there are photos */
+.flask,.shot{display:block;width:100%;aspect-ratio:5/6;border-radius:8px;background:var(--glass);object-fit:cover}
+.flask{display:grid;place-items:center}
+.flask svg{width:86%;height:90%}
+.flask .g{fill:rgb(255 255 255/.72);stroke:var(--ink);stroke-width:2}.flask .cap{fill:var(--ink)}.flask .lab{fill:#fff;stroke:rgb(16 48 45/.35)}
+.flask text{font:600 12px var(--head);fill:var(--ink);text-anchor:middle}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;flex:none}
+
+#note{position:fixed;left:16px;right:16px;bottom:20px;max-width:460px;margin:auto;background:var(--ink);color:#fff;border-radius:8px;padding:14px 18px;z-index:9}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
