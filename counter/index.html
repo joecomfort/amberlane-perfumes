@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F5A52">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Shop Counter</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23F2A71B'/><path d='M24 40h52l-6 40H30zM36 40V28q0-8 14-8t14 8v12' fill='none' stroke='%2310302D' stroke-width='7' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../app.css"><link rel="stylesheet" href="../panel.css">
+<style>
+.basket{border:2px solid var(--ink);border-radius:8px;padding:2px 14px 14px;margin-top:16px}
+.basket .item{min-height:52px}
+pre{white-space:pre-wrap;font:inherit;background:var(--mist);border-radius:8px;padding:13px 16px;margin:12px 0 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b id="name">Shop Counter</b><button type="button" id="more" hidden>More</button></div></header>
+<main id="view" class="wrap page"></main>
+<nav class="bar" id="nav" aria-label="Sections" hidden><div></div></nav>
+<dialog id="dlg" aria-labelledby="dlgt"><div class="dlg"></div></dialog>
+<div id="note" role="status" hidden></div>
+<script src="../app.js"></script>
+<script src="../panel.js"></script>
+<script>
+let tab = 'sell', search = '', basket = [], want = null, saleKey = newKey(), sending = false;
+const pins = pinBox('amberlane_staff', 14), store = { get: k => { try { return JSON.parse(localStorage.getItem('amberlane_' + k)); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem('amberlane_' + k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
+let queue = store.get('queue') || []; // Sales made without network, sent when it comes back
+const scentOf = id => D.scents.find(s => s.id === id), sizeOf = (s, size) => s.sizes.find(z => z.size === size);
+const inQueue = (id, size) => add(queue.flatMap(q => q.sale.lines).filter(l => l.id === id && l.size === size), l => l.qty), leftOf = (s, z) => Math.max(0, z.left - inQueue(s.id, z.size));
+const changed = () => store.set('counter', D);
+
+// ---- sign in
+function loginPage() {
+  $('nav').hidden = $('more').hidden = true;
+  const box = input('password', '', { inputMode: 'numeric', autocomplete: 'off', maxLength: 6 }), error = errorLine(), go = el('button', { className: 'main', textContent: 'Open the counter' });
+  $('view').replaceChildren(h('h1', 'Shop Counter'), el('form', { onsubmit: async e => { e.preventDefault(); const pin = box.value.trim(), d = await working(go, error, 'Opening…', () => ask('load', [{}], { staffPin: pin })); if (!d?.scents) return; access = { staffPin: pin }; pins.set(pin); D = d; changed(); draw(); send(); } }, field('Your PIN', box, 'Your own 6 numbers. Every sale is saved with your name.'), error, go));
+}
+
+// ---- sales without network
+async function send() {
+  if (sending || !queue.length || !navigator.onLine) return;
+  sending = true; let sent = 0;
+  try { while (queue.length) { const q = queue.find(x => !x.stuck); if (!q) break; try { const r = await ask('sale', [q.sale], q.access); if (access?.staffPin === q.access.staffPin) D = r.data; sent++; queue = queue.filter(x => x !== q); } catch (e) { if (e.lost || /busy|Too many/.test(e.message)) break; q.stuck = e.message; } store.set('queue', queue); } } finally { sending = false; }
+  if (sent && D) { changed(); draw(); note(plural(sent, 'saved sale') + ' sent.'); } else if (D && queue.some(q => q.stuck)) draw();
+}
+addEventListener('online', send); setInterval(send, 60000);
+const waitingBox = () => queue.length ? tell(queue.some(q => q.stuck) ? 'bad' : 'warn', plural(queue.length, 'sale') + ' not sent yet', queue.some(q => q.stuck) ? 'One could not be saved: ' + queue.find(q => q.stuck).stuck + ' Tell the owner before you clear this phone.' : 'No network. They are kept on this phone and go by themselves. Keep this page.') : null;
+
+// ---- sell
+function sellPage() {
+  const box = input('search', search, { placeholder: 'Name, brand or note', enterKeyHint: 'search' }), list = el('div');
+  const fill = () => { const q = search.trim().toLowerCase(), found = D.scents.filter(s => !q || (s.name + ' ' + s.notes.join(' ')).toLowerCase().includes(q)); list.replaceChildren(rows(found.slice(0, 40).map(s => { const some = s.sizes.some(z => leftOf(s, z) > 0), full = sizeOf(s, FULL), a = item(s.name, [full ? naira(full.price) + (full.was ? ' (sale)' : '') : '', s.sealed + ' sealed' + (s.open.length ? ', ' + add(s.open, b => b.left) + 'ml open' : '')], some ? '' : chip('Sold out', 'bad'), () => scentSheet(s.id)); a.classList.add('pic'); a.prepend(picture(s, true)); return a; }), 'We do not have that one.'), q && button('Note that they asked for it', () => askSheet(search), 'other')); };
+  box.oninput = () => { search = box.value; fill(); }; fill();
+  return [h('h1', 'Sell'), waitingBox(), basket.length > 0 && basketBox(), field('Find a perfume', box), list];
+}
+const subTotal = () => add(basket, l => l.qty * l.price);
+function basketBox() { return el('div', { className: 'basket' }, el('ul', {}, basket.map(l => { const s = scentOf(l.id), z = s && sizeOf(s, l.size), set = d => { l.qty += d; if (l.qty < 1) basket = basket.filter(x => x !== l); draw(); }; return el('li', { className: 'item' }, el('div', {}, el('strong', { textContent: l.name }), el('span', { textContent: sizeName(l.size, s?.ml) + ', ' + naira(l.qty * l.price) })), el('div', { className: 'step' }, el('button', { type: 'button', textContent: '−', onclick: () => set(-1), attrs: { 'aria-label': 'One less' } }), el('b', { textContent: l.qty }), el('button', { type: 'button', textContent: '+', disabled: !z || l.qty >= leftOf(s, z), onclick: () => set(1), attrs: { 'aria-label': 'One more' } }))); })), button('Take payment, ' + naira(subTotal()), () => paySheet())); }
+function putIn(id, size) { const s = scentOf(id), z = sizeOf(s, size), had = basket.find(l => l.id === id && l.size === size); if (had) { if (had.qty >= leftOf(s, z)) return note('There are only ' + leftOf(s, z) + '.'); had.qty++; } else basket.push({ id, size, qty: 1, name: s.name, price: z.price }); saleKey = newKey(); close(); search = ''; tab = 'sell'; draw(); scrollTo(0, 0); }
+function scentSheet(id) {
+  const s = scentOf(id), like = findScents(D.scents, { size: s.sizes[0].size, love: s, like: s.family, who: s.who }, 4).filter(x => x.score > 3);
+  sheet(s.name, p([s.ml + 'ml', s.strength.toLowerCase(), s.who === 'Anyone' ? 'for men and women' : 'for ' + s.who.toLowerCase()].join(', ')), el('div', { className: 'picksize' }, s.sizes.map(z => el('button', { type: 'button', disabled: leftOf(s, z) < 1, onclick: () => putIn(id, z.size) }, el('b', { textContent: z.size === FULL ? s.ml + 'ml' : z.size }), el('b', { textContent: naira(z.price) }), el('span', { textContent: leftOf(s, z) < 1 ? 'Sold out' : z.size === FULL ? leftOf(s, z) + ' left' : 'Decant' })))),
+    section('Tell the customer', s.about && p(s.about), sum(['Smells like', s.notes.join(', ')], ['Family', s.family + (s.second ? ', with ' + s.second.toLowerCase() : '')], s.good.length && ['Good for', s.good.join(', ')], s.batch && ['Newest batch code', s.batch])),
+    s.open.length > 0 && section('Open bottle', rows(s.open.map(b => item(b.id, [b.left + 'ml left of ' + s.ml + 'ml'], button('Record lost ml', () => lossForm({ ...b, name: s.name }, 'Spilled', '', finish), 'plain'))))),
+    s.sizes.some(z => z.size !== FULL) && s.sealed > 0 && button('Open a new bottle for decants', async () => { if (await openPrompt({ id, name: s.name, left: add(s.open, b => b.left) })) { close(); note('The new bottle is open.'); } }, 'other'),
+    s.sizes.every(z => leftOf(s, z) < 1) && button('Tell them when it is back', () => askSheet(s.name, id), 'other'), like.length > 0 && section('Close to it, and here now', rows(like.map(x => item(x.scent.name, [x.scent.notes.join(', ')], el('b', { textContent: naira(x.price) }), () => scentSheet(x.scent.id))))));
+}
+function askSheet(text, id) { const scent = input('text', text, { maxLength: 60, readOnly: !!id }), name = input('text', '', { maxLength: 40 }), phone = input('tel'); form('They asked for a perfume', [field('Perfume', scent), field('Customer name (optional)', name), field('Phone (optional)', phone, 'Ask if we may message them when it comes')], 'Save', 'askFor', () => ({ id, scent: scent.value, name: name.value, phone: phone.value }), d => { search = ''; draw(); finish(d); }); }
+
+// ---- payment
+function paySheet() {
+  let how = '', credit = null, credits = [];
+  const phone = input('tel', '', { autocomplete: 'off' }), name = input('text', '', { maxLength: 40, autocomplete: 'off' }), news = tick('They agree to WhatsApp reminders'), off = number(''), info = el('div'), money = el('div'), error = errorLine(), nameRow = field('Name', name), small = basket.some(l => l.size === '2ml' || l.size === '5ml');
+  const total = () => subTotal() - n(off) - (credit?.worth || 0), draw2 = () => { nameRow.hidden = news.row.hidden = !phone.value.trim(); money.replaceChildren(sum(['Items', naira(subTotal())], n(off) > 0 && ['Discount', naira(-n(off))], credit && ['Try First credit', naira(-credit.worth)], ['To pay', naira(total()), 'all'])); go.textContent = how ? 'I have ' + naira(total()) + ' by ' + { Cash: 'cash', 'POS Card': 'POS', Transfer: 'transfer' }[how] : 'Choose how they paid'; go.disabled = !how; };
+  const look = async () => { credit = null; credits = []; info.replaceChildren(); draw2(); if (phone.value.replace(/\D/g, '').length < 10) return; try { const r = await ask('buyer', [{ phone: phone.value }], access); if (r.known) { name.value ||= r.name; news.box.checked = r.agreed; } credits = r.credits; const fits = credits.filter(c => basket.some(l => l.id === c.id && l.size === FULL && l.price >= D.tryFirst.smallest)); info.replaceChildren(...[r.known && p('You know this customer: ' + r.name, 'small'), ...credits.map(c => tell('credit', naira(c.worth) + ' Try First credit', (fits.includes(c) ? 'For a full bottle of ' : 'Tell them: they can still use it on a full bottle of ') + c.name + ', until ' + shortDay(c.ends) + '.'))].filter(Boolean)); if (fits.length) { const t = tick('Take off ' + naira(fits[0].worth), true); t.box.onchange = () => { credit = t.box.checked ? fits[0] : null; draw2(); }; credit = fits[0]; info.append(t.row); } } catch (e) { info.replaceChildren(p(e.lost ? 'No network, so we cannot look for their credit.' : e.message, 'small')); } draw2(); };
+  const ways = el('div', { className: 'picksize' }, [['Cash', 'Cash'], ['POS Card', 'POS'], ['Transfer', 'Transfer']].map(([v, t]) => el('button', { type: 'button', textContent: t, onclick: e => { how = v; ways.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === e.currentTarget)); warn.hidden = v !== 'Transfer'; draw2(); }, attrs: { 'aria-pressed': 'false' } }))), warn = tell('warn', 'Wait for the alert', 'Give the goods only after the money shows in the shop account. Do not trust a screenshot.'); warn.hidden = true;
+  const go = button('', async () => {
+    const sale = { key: saleKey, lines: basket.map(l => ({ id: l.id, size: l.size, qty: l.qty, price: l.price })), phone: phone.value.trim(), name: name.value, news: news.box.checked, method: how, discount: n(off), code: credit?.code || '' };
+    if (n(off) > D.mostDiscount) { error.textContent = 'You can take off up to ' + naira(D.mostDiscount) + '. Ask the owner for more.'; return; }
+    if (sale.phone && sale.phone.replace(/\D/g, '').length < 10) { error.textContent = 'Check the phone number, or clear it.'; return; }
+    const paid = total(); let done, lost = false;
+    try { go.disabled = true; go.textContent = 'Saving…'; error.textContent = ''; for (;;) { try { const r = await ask('sale', [sale], access); D = r.data; changed(); done = r.done; break; } catch (e) { if (e.lost) { lost = true; break; } if (e.open) { if (await openPrompt(e.open)) continue; paySheet(); return; } if (e.refresh) { D = await ask('load', [{}], access).catch(() => D); basket = basket.filter(l => { const z = scentOf(l.id) && sizeOf(scentOf(l.id), l.size); if (z) { l.price = z.price; l.qty = Math.min(l.qty, z.left); } return z && l.qty > 0; }); saleKey = newKey(); draw(); } throw e; } } }
+    catch (e) { error.textContent = e.message; if (!error.isConnected) note(e.message); draw2(); return; }
+    if (lost) { queue.push({ sale: { ...sale, late: true, at: Date.now() }, access }); if (!store.set('queue', queue)) { queue.pop(); error.textContent = 'This phone cannot keep the sale. Write it on paper.'; draw2(); return; } }
+    basket = []; saleKey = newKey(); draw();
+    sheet('Sold: ' + naira(done?.total ?? paid), lost ? tell('warn', 'Kept on this phone', 'There is no network. The sale will be sent by itself when it comes back.') : tell('good', '', done.text), done?.credits?.map(c => tell('credit', 'Tell them about Try First', naira(c.worth) + ' comes off a full bottle of ' + c.name + ' until ' + shortDay(c.ends) + '.')), done?.receipt && link('Send the receipt on WhatsApp', wa(done.phone, done.receipt)), button('Next customer', close, done?.receipt ? 'other' : 'main'));
+  });
+  phone.onchange = look; phone.oninput = () => { if (credit) { credit = null; info.replaceChildren(); } draw2(); }; off.oninput = draw2;
+  sheet('Take payment', field('Customer phone (optional)', phone, small ? 'They need it to use their sample money later' : 'So you can remind them when it finishes'), nameRow, info, news.row, field('Discount (optional)', off, 'Up to ' + naira(D.mostDiscount)), money, el('p', { textContent: 'How did they pay?', style: 'font-weight:600;margin-top:16px' }), ways, warn, error, go); draw2();
+}
+
+// ---- help them choose
+function choosePage() {
+  want = want || { who: 'Women', where: 'Any', like: 'Any', love: '', hate: '', size: '5ml', most: '' };
+  const pick = (label, list, k) => { const s = choose(list, want[k]); s.onchange = () => { want[k] = s.value; fill(); }; return field(label, s); }, most = number(want.most), out = el('div'); most.oninput = () => { want.most = most.value; fill(); };
+  const fill = () => { const w = { ...want, love: scentOf(want.love), most: Number(want.most || 0) }, list = findScents(D.scents, w, 5), text = 'From what you told me, I think you will like:\n' + list.slice(0, 3).map((x, i) => (i + 1) + '. ' + x.scent.name + ' (' + sizeName(w.size).toLowerCase() + '), ' + naira(x.price)).join('\n') + '\nWhich one should I keep for you?'; out.replaceChildren(section('Offer these', rows(list.map(x => item(x.scent.name, [whyFits(x.scent, w), x.scent.notes.join(', ')], el('b', { textContent: naira(x.price) }), () => scentSheet(x.scent.id))), 'Nothing here fits. Try a higher amount or another size.')), ...(list.length ? [section('Reply for a chat', el('pre', { textContent: text }), button('Copy the reply', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch (x) { b.textContent = 'Hold the text to copy it'; } }, 'other'))] : [])); };
+  const page = [h('h1', 'Help them choose'), el('div', { className: 'pair' }, pick('Who is it for?', ['Women', 'Men', 'Anyone'], 'who'), pick('Where?', [['Any', 'Anywhere'], ...OCCASIONS], 'where')), el('div', { className: 'pair' }, pick('They like', [['Any', 'Not sure'], ...FAMILIES], 'like'), pick('They hate', [['', 'Nothing'], ...Object.keys(D.notes)], 'hate')), pick('A perfume they already love', [['', 'None, or not on this list'], ...[...D.scents].sort((a, b) => a.name.localeCompare(b.name)).map(s => [s.id, s.name])], 'love'), el('div', { className: 'pair' }, pick('Size', ['2ml', '5ml', '10ml', FULL], 'size'), field('Most they will spend', most)), out];
+  fill(); return page;
+}
+
+// ---- today and the till
+const HOW = { Cash: 'Cash', 'POS Card': 'POS', Transfer: 'Transfer' };
+function todayPage() { const good = D.sales.filter(s => s.pay === 'Paid'); return [h('h1', 'Your sales today'), waitingBox(), sum(...Object.keys(HOW).map(k => [HOW[k], naira(add(good.filter(s => s.method === k), s => s.total))]), ['Total, ' + plural(good.length, 'sale'), naira(add(good, s => s.total)), 'all']), rows(D.sales.map(s => item(s.items, [clock(s.at) + ', ' + HOW[s.method]], el('b', { textContent: s.pay === 'Paid' ? naira(s.total) : 'Cancelled' }))), 'No sales yet today.'), p('Made a mistake? Tell the owner. Only the owner can cancel a sale, and only on the same day.', 'small')]; }
+function tillPage() {
+  const start = number(store.get('till')?.start), out = number(''), why = input('text', '', { maxLength: 120 }), counted = number(''), pos = number(''), error = errorLine(), key = newKey(), go = el('button', { className: 'main', textContent: D.closed ? 'Send the new count' : 'Close the till' });
+  return [h('h1', 'Close the till'), D.closed && tell('good', 'The till is closed for today', 'If you sold more after closing, count again and send it.'), waitingBox(), el('form', { noValidate: true, onsubmit: async e => { e.preventDefault(); if (queue.length) { error.textContent = 'Wait until your saved sales have been sent.'; return; } for (const [i, t] of [[start, 'the cash you started with'], [counted, 'the cash you counted'], [pos, 'the POS machine total']]) if (i.value === '') { error.textContent = 'Enter ' + t + '. Use 0 if there was none.'; return; } const d = await run(go, error, 'closeTill', { start: n(start), out: n(out), note: why.value, counted: n(counted), pos: n(pos), key }); if (d) { store.set('till', { start: n(start) }); note(d.text); } } }, field('Cash in the box this morning', start), field('Cash you took out today', out, 'For example fuel, or paying a rider'), field('What was it for?', why), field('Cash in the box now', counted, 'Count it twice'), field('Total on the POS machine', pos, 'From its end-of-day report'), error, go)];
+}
+
+// ---- frame
+const PAGES = { sell: ['Sell', sellPage], choose: ['Help choose', choosePage], today: ['Today', todayPage], till: ['Till', tillPage] };
+function draw() {
+  $('nav').hidden = $('more').hidden = false; $('name').textContent = D.staff + ' at the counter';
+  $('nav').firstElementChild.replaceChildren(...Object.entries(PAGES).map(([k, v]) => el('button', { type: 'button', onclick: () => { tab = k; draw(); scrollTo(0, 0); }, attrs: tab === k ? { 'aria-current': 'page' } : {} }, v[0], k === 'sell' && basket.length ? el('i', { textContent: add(basket, l => l.qty) }) : '')));
+  $('view').replaceChildren(...PAGES[tab][1]().flat(9).filter(Boolean));
+}
+$('more').onclick = () => sheet('More', button('Get the latest', async e => { const b = e.currentTarget; b.textContent = 'Opening…'; try { D = await ask('load', [{}], access); changed(); draw(); close(); send(); } catch (x) { note(x.message); b.textContent = 'Get the latest'; } }), button('Sign out', () => { pins.set(''); store.set('counter', null); location.reload(); }, 'other'), queue.length > 0 && p('Your saved sales stay on this phone after you sign out.', 'small'));
+(async () => { const pin = pins.get(); if (!pin) return loginPage(); access = { staffPin: pin }; $('view').replaceChildren(p('Opening the counter…')); try { D = await ask('load', [{}], access); changed(); draw(); send(); } catch (e) { const old = store.get('counter'); if (e.lost && old) { D = old; draw(); note('No network. You can still sell.'); } else if (e.lost) $('view').replaceChildren(h('h1', 'No network'), tell('bad', '', e.message), button('Try again', () => location.reload())); else { pins.set(''); loginPage(); } } })();
+</script>
+</body>
+</html>
